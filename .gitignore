@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# regenerated every time you click "Augment & Train"
+dataset/augmented/
+# trained model: each person trains locally on the merged dataset
+models/

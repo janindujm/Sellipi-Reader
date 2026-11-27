@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brahmi Reader · Collect &amp; Train</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <h1><span class="g">𑀩𑁆𑀭𑀸𑀳𑁆𑀫𑀻</span> Brahmi Handwriting Reader</h1>
+  <nav><a href="/collect" class="active">1 · Collect &amp; Train</a><a href="/recognize">2 · Recognize</a></nav>
+</header>
+
+<main class="collect-grid">
+  <section class="panel stack">
+    <h2>Writer</h2>
+    <div>
+      <label class="small" for="writerInput">Your name (added to every file name)</label>
+      <input id="writerInput" type="text" autocomplete="off" placeholder="e.g. janindu" maxlength="20">
+    </div>
+    <h2 style="margin-top:16px">Letter</h2>
+    <div>
+      <label class="small" for="labelInput">English transliteration (e.g. a, aa, ka, kha)</label>
+      <div class="row">
+        <input id="labelInput" type="text" list="known" autocomplete="off" placeholder="ka">
+        <button id="setLabel">Set</button>
+      </div>
+      <datalist id="known">
+        {% for k, g in brahmi.items() %}<option value="{{ k }}">{{ g }}</option>{% endfor %}
+      </datalist>
+    </div>
+    <div class="current">
+      <div class="glyph" id="curGlyph"></div>
+      <div class="name" id="curName">— no letter set —</div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <p class="count"><b id="curCount">0</b> / {{ target }} of your drawings
+      <br><span id="curTotal"></span></p>
+    <button class="danger" id="deleteLast" style="width:100%">Delete last saved drawing</button>
+
+    <h2 style="margin-top:20px">Collected letters</h2>
+    <div class="labels" id="labels"><span class="muted">None yet</span></div>
+  </section>
+
+  <section class="panel canvas-wrap">
+    <canvas id="pad" class="pad" width="400" height="400"></canvas>
+    <div class="row">
+      <button class="secondary" id="undo">Undo stroke</button>
+      <button class="secondary" id="clear">Clear</button>
+      <button class="green" id="save">Save (Enter)</button>
+    </div>
+    <div class="row muted">Pen
+      <input id="pen" type="range" min="6" max="28" value="14"> <span id="penVal">14</span>px
+    </div>
+    <p class="hint"><kbd>Enter</kbd> save &amp; clear · <kbd>Esc</kbd> clear · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo stroke</p>
+    <p class="hint">Saved to <code>{{ raw_dir }}</code></p>
+  </section>
+
+  <section class="panel">
+    <h2>Train model</h2>
+    <div class="row">
+      <div style="flex:1"><label class="small">Images per letter after augmentation</label>
+        <input id="augTarget" type="number" min="100" max="5000" step="100" value="{{ aug_target }}"></div>
+      <div style="width:100px"><label class="small">Epochs</label>
+        <input id="epochs" type="number" min="1" max="100" value="{{ epochs }}"></div>
+    </div>
+    <p class="muted">Each letter's drawings are augmented (rotation, shear, scale, elastic
+      warp, stroke thickness, noise) up to the target, then a CNN is trained.
+      10% of your original drawings are held out to measure accuracy honestly.</p>
+    <button class="accent" id="train" style="width:100%">Augment &amp; Train</button>
+    <div style="margin-top:12px">
+      <div class="muted" id="trainState">Model: checking…</div>
+      <div class="progress" style="margin-top:6px"><div id="trainBar"></div></div>
+    </div>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+
+<div class="flash" id="flash"></div>
+
+<script src="{{ url_for('static', filename='js/pad.js') }}"></script>
+<script>
+const TARGET = {{ target }};
+const BRAHMI = {{ brahmi | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/collect.js') }}"></script>
+</body>
+</html>

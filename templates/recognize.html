@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brahmi Reader · Recognize</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <h1><span class="g">𑀩𑁆𑀭𑀸𑀳𑁆𑀫𑀻</span> Brahmi Handwriting Reader</h1>
+  <nav><a href="/collect">1 · Collect &amp; Train</a><a href="/recognize" class="active">2 · Recognize</a></nav>
+</header>
+
+<main class="rec-grid">
+  <section class="panel stack">
+    <div class="toolbar">
+      <div class="field">Mode
+        <select id="mode">
+          <option value="auto">Words &amp; sentences (auto-split)</option>
+          <option value="letter">Single letter</option>
+        </select>
+      </div>
+      <div class="field">Word spacing
+        <input id="gap" type="range" min="0.15" max="1.5" step="0.05" value="0.5"> <span id="gapVal">0.50</span>
+      </div>
+      <div class="field">Pen
+        <input id="pen" type="range" min="4" max="24" value="10"> <span id="penVal">10</span>px
+      </div>
+      <label class="field"><input type="checkbox" id="live" checked> Live</label>
+      <span style="flex:1"></span>
+      <button class="secondary" id="undo">Undo</button>
+      <button class="secondary" id="clear">Clear</button>
+      <button class="accent" id="go">Recognize</button>
+    </div>
+    <div class="pad-stack">
+      <canvas id="pad" class="pad" width="1300" height="460"></canvas>
+      <canvas id="overlay" class="overlay" width="1300" height="460"></canvas>
+    </div>
+    <p class="hint">Write letters left → right. Leave a bigger gap between words, start a new row for a new line.
+      Write letters about the same size as on the collect page for best results.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Result</h2>
+    <div class="result-text" id="text"></div>
+    <div class="result-brahmi" id="brahmi"></div>
+    <div class="muted" id="status"></div>
+    <div class="chars" id="chars"></div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/pad.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recognize.js') }}"></script>
+</body>
+</html>
